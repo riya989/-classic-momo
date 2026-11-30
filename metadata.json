@@ -1,0 +1,6 @@
+{
+  "name": "Classic Momo's Corner",
+  "description": "Classic Momo's Corner — fresh momos, fried momos, paneer momos, fries and more. Good Food Good Mood.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
