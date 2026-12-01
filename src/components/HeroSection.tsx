@@ -84,7 +84,7 @@ export function HeroSection() {
                 />
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-4 text-xs sm:text-sm text-[#F7F3E9]">
                   <span className="font-medium tracking-wide">
-                    Steamed · Fried · Kurkure · Afghani
+                    Steamed · Fried · Kurkure · Burgers
                   </span>
                   <span className="tabular-nums font-semibold text-[#D4E426] whitespace-nowrap shrink-0">
                     From ₹60

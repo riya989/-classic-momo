@@ -40,7 +40,11 @@ export function ChefSection() {
                 Meet the Chef
               </h2>
 
-              <p className="mt-5 text-base sm:text-lg text-[#D6CFC3] leading-relaxed max-w-xl">
+              <p className="mt-2 font-display text-xl sm:text-2xl font-semibold text-[#F7F3E9]/95">
+                {stallConfig.chefName}
+              </p>
+
+              <p className="mt-4 text-base sm:text-lg text-[#D6CFC3] leading-relaxed max-w-xl">
                 Behind every plate at Classic Momo&apos;s Corner is the person who prepares it
                 with care. Our stall owner is also the chef, making your food fresh and serving
                 it with a personal touch.

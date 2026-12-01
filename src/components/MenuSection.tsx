@@ -89,27 +89,44 @@ function MenuCard({ item, index }: { item: MenuItem; index: number }) {
         </p>
 
         <div className="mt-auto pt-4">
-          <div className="pt-3.5 border-t border-[#F7F3E9]/[0.08] flex items-baseline justify-between gap-3">
-            <span className="text-xs text-[#9C9486]">Price</span>
-            <p
-              aria-label={`${item.name} price ${formatPriceDisplay(item.prices)}`}
-              className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#D4E426] tabular-nums whitespace-nowrap"
-            >
-              {item.prices.length === 2 ? (
-                <>
-                  <span>{item.prices[0]}</span>
-                  <span
-                    aria-hidden="true"
-                    className="mx-2 text-[#F7F3E9]/30 font-normal"
-                  >
-                    |
+          <div className="pt-3.5 border-t border-[#F7F3E9]/[0.08] flex items-end justify-between gap-3">
+            {item.prices.length === 2 && item.portionLabels ? (
+              <div
+                aria-label={`${item.name} price ${formatPriceDisplay(item.prices, item.portionLabels)}`}
+                className="w-full flex items-end justify-between gap-4"
+              >
+                <div className="flex flex-col">
+                  <span className="text-[11px] font-medium text-[#9C9486]">
+                    {item.portionLabels[0]}
                   </span>
-                  <span>{item.prices[1]}</span>
-                </>
-              ) : (
-                <span>{item.prices[0]}</span>
-              )}
-            </p>
+                  <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#D4E426] tabular-nums leading-tight mt-0.5">
+                    {item.prices[0]}
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="h-7 w-px bg-[#F7F3E9]/12 shrink-0 self-center"
+                />
+                <div className="flex flex-col items-end">
+                  <span className="text-[11px] font-medium text-[#9C9486]">
+                    {item.portionLabels[1]}
+                  </span>
+                  <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#D4E426] tabular-nums leading-tight mt-0.5">
+                    {item.prices[1]}
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <>
+                <span className="text-xs text-[#9C9486]">Price</span>
+                <p
+                  aria-label={`${item.name} price ${formatPriceDisplay(item.prices)}`}
+                  className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#D4E426] tabular-nums whitespace-nowrap"
+                >
+                  {item.prices[0]}
+                </p>
+              </>
+            )}
           </div>
         </div>
       </div>

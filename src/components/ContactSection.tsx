@@ -40,31 +40,47 @@ export function ContactSection() {
             </p>
 
             <div className="mt-6">
-              <a
-                href={telHref}
-                className="inline-flex items-center justify-center gap-2.5 text-2xl sm:text-3xl font-display font-bold tracking-tight text-[#F7F3E9] hover:text-[#D4E426] transition-colors tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4E426] rounded-lg px-2 py-1"
-              >
-                <Phone className="w-6 h-6 text-[#D4E426]" aria-hidden="true" />
-                <span>{stallConfig.phoneDisplay}</span>
-              </a>
+              {stallConfig.callEnabled ? (
+                <a
+                  href={telHref}
+                  className="inline-flex items-center justify-center gap-2.5 text-2xl sm:text-3xl font-display font-bold tracking-tight text-[#F7F3E9] hover:text-[#D4E426] transition-colors tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4E426] rounded-lg px-2 py-1"
+                >
+                  <Phone className="w-6 h-6 text-[#D4E426]" aria-hidden="true" />
+                  <span>{stallConfig.phoneDisplay}</span>
+                </a>
+              ) : (
+                <p className="inline-flex items-center justify-center gap-2.5 text-2xl sm:text-3xl font-display font-bold tracking-tight text-[#F7F3E9]/80 tabular-nums px-2 py-1">
+                  <Phone className="w-6 h-6 text-[#D4E426]/80" aria-hidden="true" />
+                  <span>{stallConfig.phoneDisplay}</span>
+                </p>
+              )}
             </div>
 
             <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
-              <a
-                href={telHref}
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 text-sm sm:text-base font-semibold text-[#0E0D0B] bg-[#D4E426] hover:bg-[#E3F145] rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#171512] focus-visible:ring-[#D4E426]"
-              >
-                <Phone className="w-4 h-4" aria-hidden="true" />
-                <span>Call Now</span>
-              </a>
+              {stallConfig.callEnabled && (
+                <a
+                  href={telHref}
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 text-sm sm:text-base font-semibold text-[#0E0D0B] bg-[#D4E426] hover:bg-[#E3F145] rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#171512] focus-visible:ring-[#D4E426]"
+                >
+                  <Phone className="w-4 h-4" aria-hidden="true" />
+                  <span>Call Now</span>
+                </a>
+              )}
 
               <a
                 href={directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 text-sm sm:text-base font-semibold text-[#F7F3E9] bg-[#221F1A] hover:bg-[#2C2821] border border-[#F7F3E9]/14 rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#171512] focus-visible:ring-[#D4E426]"
+                className={`inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 text-sm sm:text-base font-semibold rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#171512] focus-visible:ring-[#D4E426] ${
+                  stallConfig.callEnabled
+                    ? 'text-[#F7F3E9] bg-[#221F1A] hover:bg-[#2C2821] border border-[#F7F3E9]/14'
+                    : 'text-[#0E0D0B] bg-[#D4E426] hover:bg-[#E3F145] shadow-[0_8px_28px_rgba(212,228,38,0.18)]'
+                }`}
               >
-                <Navigation className="w-4 h-4 text-[#D4E426]" aria-hidden="true" />
+                <Navigation
+                  className={`w-4 h-4 ${stallConfig.callEnabled ? 'text-[#D4E426]' : ''}`}
+                  aria-hidden="true"
+                />
                 <span>Get Directions</span>
               </a>
 

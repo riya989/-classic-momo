@@ -4,7 +4,8 @@ export const MENU_CATEGORIES: readonly MenuFilterCategory[] = [
   'All',
   'Veg Momos',
   'Paneer Momos',
-  'Fries & Others',
+  'Special Momos',
+  'Burger',
 ] as const;
 
 export function filterMenuItems(
@@ -24,7 +25,8 @@ export function getCategoryCounts(
     All: items.length,
     'Veg Momos': 0,
     'Paneer Momos': 0,
-    'Fries & Others': 0,
+    'Special Momos': 0,
+    Burger: 0,
   };
 
   for (const item of items) {
@@ -35,10 +37,15 @@ export function getCategoryCounts(
 }
 
 /**
- * Formats single or dual prices cleanly without inventing column labels.
- * Example: ["₹60", "₹110"] -> "₹60 | ₹110", ["₹100"] -> "₹100"
+ * Formats single or Half (6) / Full (12) prices cleanly for accessible labels and summaries.
  */
-export function formatPriceDisplay(prices: readonly string[]): string {
+export function formatPriceDisplay(
+  prices: readonly string[],
+  portionLabels?: readonly [string, string],
+): string {
+  if (prices.length === 2 && portionLabels) {
+    return `${portionLabels[0]} ${prices[0]}  |  ${portionLabels[1]} ${prices[1]}`;
+  }
   return prices.join('  |  ');
 }
 

@@ -20,12 +20,16 @@ export function Footer() {
             <p className="mt-3 text-sm text-[#B8B0A2] flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <span>{stallConfig.businessType}</span>
               <span aria-hidden="true">·</span>
-              <a
-                href={telHref}
-                className="text-[#F7F3E9] hover:text-[#D4E426] transition-colors tabular-nums"
-              >
-                {stallConfig.phoneDisplay}
-              </a>
+              {stallConfig.callEnabled ? (
+                <a
+                  href={telHref}
+                  className="text-[#F7F3E9] hover:text-[#D4E426] transition-colors tabular-nums"
+                >
+                  {stallConfig.phoneDisplay}
+                </a>
+              ) : (
+                <span className="text-[#D6CFC3] tabular-nums">{stallConfig.phoneDisplay}</span>
+              )}
             </p>
           </div>
 
@@ -37,17 +41,25 @@ export function Footer() {
               Menu
             </a>
             <a
+              href="#chef"
+              className="text-[#D6CFC3] hover:text-[#D4E426] transition-colors py-2 whitespace-nowrap shrink-0"
+            >
+              Chef
+            </a>
+            <a
               href="#location"
               className="text-[#D6CFC3] hover:text-[#D4E426] transition-colors py-2 whitespace-nowrap shrink-0"
             >
               Location
             </a>
-            <a
-              href={telHref}
-              className="text-[#D6CFC3] hover:text-[#D4E426] transition-colors py-2 whitespace-nowrap shrink-0"
-            >
-              Call
-            </a>
+            {stallConfig.callEnabled && (
+              <a
+                href={telHref}
+                className="text-[#D6CFC3] hover:text-[#D4E426] transition-colors py-2 whitespace-nowrap shrink-0"
+              >
+                Call
+              </a>
+            )}
           </nav>
         </div>
 
